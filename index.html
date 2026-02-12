@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 🐱</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 50%, #ff69b4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Password Page */
+        .password-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+        }
+
+        .cat-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ff69b4;
+            margin: 0 auto 30px;
+            display: block;
+            background: #ffd1dc;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .subtitle {
+            color: #ff69b4;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 3px solid #ffb6c1;
+            border-radius: 15px;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #ff69b4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+        }
+
+        .password-input.error {
+            border-color: #ff0000;
+            background-color: #ffe6e6;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Valentine Page */
+        .valentine-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+        }
+
+        .valentine-title {
+            font-family: 'Pacifico', cursive;
+            color: #ff1493;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            line-height: 1.2;
+        }
+
+        .cat-image-large {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #ff69b4;
+            margin: 0 auto 40px;
+            display: block;
+            background: #ffd1dc;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            transition: opacity 0.3s ease;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            min-height: 100px;
+            padding: 20px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            transform-origin: center;
+            flex-shrink: 0;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #32cd32, #228b22);
+            color: white;
+            padding: 15px 40px;
+            box-shadow: 0 5px 15px rgba(50, 205, 50, 0.4);
+            margin: 10px;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(50, 205, 50, 0.6);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 12px 30px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            margin: 10px;
+        }
+
+        .no-btn:hover {
+            transform: scale(0.95);
+        }
+
+        /* Success Page */
+        .success-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+        }
+
+        .success-title {
+            font-family: 'Pacifico', cursive;
+            color: #32cd32;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(50, 205, 50, 0.3);
+        }
+
+        .success-message {
+            color: #ff69b4;
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .heart-emoji {
+            font-size: 3em;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .valentine-title {
+                font-size: 2em;
+            }
+
+            .cat-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .cat-image-large {
+                width: 180px;
+                height: 180px;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                gap: 30px;
+                min-height: 150px;
+                padding: 30px 20px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        <!-- Password Page -->
+        <div id="passwordPage" class="page active">
+            <div class="password-card">
+                <img src="password.png" alt="Cute Cat" class="cat-image">
+                <h1>✨ Happy Balentayms ✨</h1>
+                <p class="subtitle">What's the magic password? 🐱</p>
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    class="password-input" 
+                    placeholder="Enter password..."
+                    onkeypress="handlePasswordKeyPress(event)"
+                >
+                <button onclick="checkPassword()" class="submit-btn">Enter 💝</button>
+            </div>
+        </div>
+
+        <!-- Valentine Question Page -->
+        <div id="valentinePage" class="page">
+            <div class="valentine-card">
+                <img src="please1.jpeg" alt="Adorable Cat" class="cat-image-large" id="valentineCatImage">
+                <h1 class="valentine-title">Will You Be My Valentine? 💕</h1>
+                <div class="buttons-container">
+                    <button onclick="handleYes()" class="btn yes-btn" id="yesBtn">Yes! 😻</button>
+                    <button onclick="handleNo()" class="btn no-btn" id="noBtn">No 😿</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Page -->
+        <div id="successPage" class="page">
+            <div class="success-card">
+                <div class="heart-emoji">💖</div>
+                <h1 class="success-title">Yay!</h1>
+                <img src="yehey.jpeg" alt="Happy Cat" class="cat-image-large">
+                <p class="success-message">We are your valentine, meowy! 🐱💕</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartBg = document.getElementById('heartBg');
+            const heartSymbols = ['💕', '💖', '💗', '💝', '💘', '❤️', '🧡', '💛', '💚', '💙', '💜'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (15 + Math.random() * 10) + 's';
+                heartBg.appendChild(heart);
+            }
+        }
+
+        createHearts();
+
+        // Password handling
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const password = input.value.trim().toLowerCase();
+            
+            if (password === 'meowy') {
+                input.classList.remove('error');
+                showPage('valentinePage');
+            } else {
+                input.classList.add('error');
+                setTimeout(() => {
+                    input.classList.remove('error');
+                }, 500);
+            }
+        }
+
+        function handlePasswordKeyPress(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // No button texts
+        const noButtonTexts = [
+            "No 😿",
+            "Are you sure? 🥺",
+            "Please be my valentine! 💝",
+            "Think about it... 💭",
+            "Pretty please? 🙏",
+            "Just say yes! 😸",
+            "One more chance? 💕"
+        ];
+
+        // Please images for rotation
+        const pleaseImages = [
+            "please1.jpeg",
+            "please2.jpeg",
+            "please3.jpeg",
+            "please4.jpeg",
+            "please5.jpeg",
+            "please6.jpeg"
+        ];
+
+        let noButtonIndex = 0;
+        let imageIndex = 0;
+        let yesBtnSize = 1;
+        let noBtnSize = 1;
+
+        // Detect if mobile
+        function isMobile() {
+            return window.innerWidth <= 600;
+        }
+
+        // Handle No button click
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const catImage = document.getElementById('valentineCatImage');
+            
+            // Cycle through images
+            imageIndex = (imageIndex + 1) % pleaseImages.length;
+            catImage.src = pleaseImages[imageIndex];
+            
+            if (isMobile()) {
+                // Mobile: Cycle through texts and resize buttons
+                noButtonIndex = (noButtonIndex + 1) % noButtonTexts.length;
+                noBtn.textContent = noButtonTexts[noButtonIndex];
+                
+                yesBtnSize += 0.2;
+                noBtnSize = Math.max(0.7, noBtnSize - 0.1);
+                
+                yesBtn.style.transform = `scale(${yesBtnSize})`;
+                noBtn.style.transform = `scale(${noBtnSize})`;
+            } else {
+                // Desktop: handled by hover (this shouldn't be called on desktop)
+                noButtonIndex = (noButtonIndex + 1) % noButtonTexts.length;
+                noBtn.textContent = noButtonTexts[noButtonIndex];
+                
+                yesBtnSize += 0.15;
+                yesBtn.style.transform = `scale(${yesBtnSize})`;
+            }
+        }
+
+        // Desktop hover effects
+        if (!isMobile()) {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const catImage = document.getElementById('valentineCatImage');
+            
+            noBtn.addEventListener('mouseenter', function() {
+                // Cycle through images
+                imageIndex = (imageIndex + 1) % pleaseImages.length;
+                catImage.src = pleaseImages[imageIndex];
+                
+                // Change button text
+                noButtonIndex = (noButtonIndex + 1) % noButtonTexts.length;
+                noBtn.textContent = noButtonTexts[noButtonIndex];
+                
+                // Make Yes button bigger
+                yesBtnSize += 0.15;
+                yesBtn.style.transform = `scale(${yesBtnSize})`;
+            });
+        }
+
+        // Handle Yes button click
+        function handleYes() {
+            showPage('successPage');
+            
+            // Create celebration effect
+            createCelebration();
+        }
+
+        function createCelebration() {
+            const container = document.querySelector('.container');
+            const hearts = ['💕', '💖', '💗', '💝', '💘'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'fixed';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '100%';
+                heart.style.animation = `float 3s ease-out forwards`;
+                heart.style.zIndex = '1000';
+                heart.style.pointerEvents = 'none';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
